@@ -1,0 +1,17 @@
+.git
+.venv
+node_modules
+**/node_modules
+backend/data
+backend/.env
+frontend/.env
+.env
+.env.*
+!.env.example
+**/__pycache__
+*.pyc
+*.pyo
+*.tsbuildinfo
+.pytest_cache
+demo_photos
+.agents

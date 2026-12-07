@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: civicscan
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: STORAGE_BACKEND
+        value: local
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: meta-llama/llama-4-scout-17b-16e-instruct
+      - key: GROQ_FALLBACK_MODELS
+        value: meta-llama/llama-4-maverick-17b-128e-instruct,qwen/qwen3.8-27b
+      - key: GROQ_AUDIO_MODEL
+        value: whisper-large-v3-turbo
+      - key: OFFICER_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: RATE_LIMIT_PER_HOUR
+        value: "60"
+      - key: DAILY_GEMINI_CAP
+        value: "300"
